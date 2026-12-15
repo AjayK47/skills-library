@@ -6,9 +6,13 @@ Official sources: [Guardrails and PII redaction](https://concentrate.ai/docs/api
 
 Configure redaction for a key in the dashboard with target `input`, `output`, or `both`, plus the selected entity types.
 
+You can also send a top-level `redact` object on one request. Request settings may enable or tighten redaction but cannot loosen the key's effective policy; see [Settings](https://concentrate.ai/docs/api-reference/endpoint/request-parameters#settings).
+
 - Input redaction occurs before model processing.
 - Output redaction occurs before a non-streamed response is returned.
 - Streamed output is not redacted.
+
+Input redaction covers message text, function arguments/results, custom tool inputs/results, reasoning text, and web-search actions. Images, files, the request's tool definitions, and top-level `instructions` are not redacted. Clients that always stream get input redaction only.
 
 `redact-v1` (aliases `redact` and `concentrate-redact`) uses `/v1/responses` to return scrubbed input without forwarding it to an upstream LLM:
 
@@ -25,7 +29,7 @@ The calling key must already have guardrails enabled with at least one entity ty
 
 BYOK credentials are stored once in the dashboard at personal or organization scope. Every Concentrate API key in that scope can use them automatically; there is no per-request opt-in.
 
-Routing prefers otherwise-equal providers for which the scope has BYOK credentials. It tries stored keys for that provider, then Concentrate's credential for that provider, then the next provider. A bad BYOK key does not by itself fail the request.
+Routing tries providers named in `routing.provider.fallbacks` first, then prefers otherwise-equal providers for which the scope has BYOK credentials. It tries stored keys for that provider, then Concentrate's credential for that provider, then the next eligible provider. A bad BYOK key does not by itself fail the request.
 
 When served through BYOK:
 
