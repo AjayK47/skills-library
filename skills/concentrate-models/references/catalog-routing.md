@@ -21,7 +21,7 @@ The list endpoint accepts documented dot-notation filters. Equality filters and 
 
 ```text
 /v1/models?author.slug=anthropic
-/v1/models?supports.streaming=true&context_window.gte=128000
+/v1/models?supports.stream=true&context_window.gte=128000
 /v1/models?supports.tools.function_calling=true
 ```
 

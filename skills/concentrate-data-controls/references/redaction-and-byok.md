@@ -19,11 +19,18 @@ Input redaction covers message text, function arguments/results, custom tool inp
 ```json
 {
   "model": "redact-v1",
-  "input": "Email jane@example.com about invoice 4823"
+  "input": "Email jane@example.com about invoice 4823",
+  "redact": {
+    "enabled": true,
+    "target": "input",
+    "entity_types": ["EMAIL"]
+  }
 }
 ```
 
-The calling key must already have guardrails enabled with at least one entity type, or the request fails with 400. The key's entity types, placeholder, and confidence threshold apply; its target setting is ignored for this model because the model always returns redacted input. Extract redacted text from the normal output message and inspect the attached `redact` summary when needed.
+The effective redaction settings must enable guardrails and select at least one entity type, or the request fails with 400. Enable them on the key or through permitted request-level settings as in the example. Request overrides must respect the key's effective restrictions and apply only to that request; they do not enable guardrails on the stored key.
+
+The effective entity types, placeholder, and confidence threshold apply. The target setting is ignored for this model because it always returns redacted input. Extract redacted text from the normal output message and inspect the attached `redact` summary when needed.
 
 ## BYOK
 
